@@ -1,0 +1,14 @@
+.env
+models/
+runtime/
+runs/*.log
+runs/*/engine.log
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+data/raw/
+data/records/
+data/ratings/
+data/lantingqu.db*
+data/schedule.json
+data/eval_passages.json

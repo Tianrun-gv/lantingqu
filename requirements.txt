@@ -1,0 +1,13 @@
+# 网页、背诵、复述、agent、对外工具接口：只用 Python 3.10 以上自带的库，不装这些也能运行。
+
+# 摄像头专注情况、老师评分的统计
+numpy>=1.26
+opencv-python>=4.10
+# 语音输入
+websocket-client>=0.58
+# 运行 main.ipynb
+notebook>=7.0
+# 用公开图片检查人脸识别（只有测试用到）
+scikit-image>=0.22
+
+# 重做相似度实验另需 scikit-learn、tokenizers、safetensors，见 evals/similarity.py

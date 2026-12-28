@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>学习报告｜兰亭趣</title>
+<link rel="stylesheet" href="site.css">
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{font:16px/1.7 "Microsoft YaHei",sans-serif;margin:0;color:#1e2a32}main{max-width:1140px;margin:0 auto;padding:28px 20px 60px}h1{margin:0 0 6px}h2{font-size:20px;margin:0 0 6px}p{margin:0 0 12px}.soft{color:#54636d}.small{font-size:14px}a{color:#1d5878}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:20px}.top p{margin:0;max-width:640px}
+button,.go{font:inherit;padding:8px 18px;border:1px solid #a9bac5;border-radius:6px;background:#fff;color:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}.go{background:#1d5878;border-color:#1d5878;color:#fff}:focus-visible{outline:3px solid #7fb0c9;outline-offset:2px}.acts{display:flex;flex-wrap:wrap;gap:10px}
+section{background:#fff;box-shadow:var(--lift);border-radius:10px;padding:20px 24px;margin:0 0 20px}.tip{background:#f7edd2;border-radius:6px;padding:12px 18px;margin:0 0 20px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:center;padding:13px 0;border-top:1px solid #dbe4e9}.line:first-child{border-top:0}.verse{font:23px/1.5 var(--kai)}.verse em{font-style:normal;color:var(--seal);border-bottom:2px solid var(--seal)}.line .soft{grid-column:1}.line>.end{grid-column:2;grid-row:1/3}
+.ok{color:#1d6f42}.no{color:#a8401f}
+.day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 20px;padding:12px 0;border-top:1px solid #dbe4e9}.day:first-child{border-top:0}.day.now b{color:#1d5878}.day ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.day li{border:1px solid #1d5878;border-radius:6px;padding:3px 12px}.day li.maybe{border:1px dashed #a9bac5;color:#54636d}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two section{margin:0}.bar{display:grid;grid-template-columns:112px 1fr auto;gap:12px;align-items:center;margin:10px 0}.bar i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#1d5878 var(--w),#e3ebf0 var(--w))}
+table{width:100%;border-collapse:collapse}td{padding:7px 0;border-top:1px solid #dbe4e9}tr:first-child td{border-top:0}td:last-child{text-align:right;white-space:nowrap}
+@media(max-width:760px){.two{grid-template-columns:1fr}section{padding:16px}.day{grid-template-columns:1fr;gap:4px}.verse{font-size:21px}}
+@media print{body{background:#fff}body::before,.site,.noprint{display:none!important}section{box-shadow:none;border:1px solid #ccc;break-inside:avoid}main{padding:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<div class="site" id="nav-bar"><div><a href="/showcase"><b>兰亭趣</b></a><nav id="links" aria-label="网站导航"><a href="/showcase">作品介绍</a><a href="/graph">诗词图谱</a><a href="/practice">练习</a><a href="/report" aria-current="page">学习报告</a><a href="/results">评测结果</a><a href="/review">老师复核</a></nav></div></div>
+<main><h1>学习报告</h1>
+<div class="top"><p id="sum">正在整理…</p><div class="acts noprint"><button id="demo"></button><button id="print" hidden>打印或存成 PDF</button></div></div>
+<p class="tip" id="tip" hidden></p>
+<div id="body" hidden>
+<section><h2>常错的地方</h2><p class="soft small">最近一次还没对的排在前面。红字是漏掉或背错过的字。</p><div id="weak"></div></section>
+<section><h2>复习计划</h2><p class="soft small" id="why"></p><div id="plan"></div></section>
+<div class="two"><section><h2>隔几天还记得多少</h2><p class="soft small">只算测试模式里第一遍自己背的。</p><div id="recall"></div></section>
+<section><h2>最近的练习</h2><table id="recent"></table></section></div>
+</div></main>
+<script>const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e},what=t=>t==='recite'?'背诵':'复述';
+let demo=location.hash==='#sample';
+const D=s=>new Date(s+'T00:00'),when=(s,now)=>{const d=D(s),n=Math.round((d-D(now))/864e5),x=`${d.getMonth()+1}月${d.getDate()}日`;return n===0?'今天':n===1?'明天':x+' 周'+'日一二三四五六'[d.getDay()]};
+function verse(x){const p=el('div',null,'verse');for(const c of x.text)p.append(x.chars.includes(c)?el('em',c):c);return p}
+function how(x){return `${what(x.task)}《${x.title}》。练过 ${x.seen} 次，错过 ${x.missed} 次`+(x.task==='retell'?(x.word?`，卡在“${x.word}”的意思`:''):x.whole===x.missed?'，整句没想起来':x.whole?`，其中 ${x.whole} 次整句没想起来`:'')+'。'}
+function draw(r){
+  $('demo').textContent=demo?'看我自己的报告':'看一份示例';$('print').hidden=$('body').hidden=!r.times;
+  const now=r.plan[0]&&r.plan[0].date===r.today?r.plan[0].items:[],bad=r.weak.filter(x=>!x.fixed).length;
+  $('sum').textContent=r.times?`${when(r.since,r.today)}开始，练了 ${r.days} 天、${r.times} 次，一共 ${r.poems} 篇。${bad?`还有 ${bad} 句没有背牢。`:'最近一次都做对了。'}${now.length?`今天该复习 ${now.length} 篇。`:'今天没有要复习的。'}`:'还没有练习记录。';
+  $('tip').hidden=!demo&&r.on;$('tip').replaceChildren(demo?'这是一份示例，练习记录是编的，用来看报告的样子。':'现在没有在记录。到“练习”页打开“记住我常错的地方”，做完的练习才会算进报告。只有凭你的练习码才能看到。');
+  if(!r.times){if(r.on){$('tip').hidden=false;$('tip').textContent='已经打开记录。做完一次练习，这里就会有报告。也可以先看一份示例。'}return}
+  $('weak').replaceChildren(...(r.weak.length?r.weak.slice(0,10).map(x=>{const d=el('div',null,'line');d.append(verse(x),el('div',how(x),'soft small'),el('div',x.fixed?'最近一次对了':'还没对','end small '+(x.fixed?'ok':'no')));return d}):[el('p','还没有常错的句子。')]));
+  $('why').textContent=`刚学完忘得最快，后面越来越慢（艾宾浩斯遗忘曲线），所以先隔得短，再慢慢拉长：每次都做对，就依次隔 ${r.steps.join('、')} 天；有没做对的，第二天再来。一天最多 ${r.a_day} 篇。虚线框是按“每次都做对”推算的，会跟着实际成绩变。`;
+  $('plan').replaceChildren(...r.plan.map(d=>{const g=el('div',null,'day'+(d.date===r.today?' now':'')),u=el('ul');g.append(el('b',when(d.date,r.today)));d.items.forEach(x=>{const l=el('li',null,x.sure?'':'maybe');l.append(`${x.title}（${what(x.task)}）`+(x.weak?`，${x.weak} 句没背牢`:'')+(x.late?`，晚了 ${x.late} 天`:''));if(d.date===r.today&&!demo){const a=el('a','去复习','noprint');a.href=`/practice#${x.task}-${x.passage}`;a.style.marginLeft='10px';l.append(a)}u.append(l)});g.append(u);return g}));
+  $('recall').replaceChildren(...(r.recall.length?r.recall.map(x=>{const b=el('div',null,'bar'),i=el('i');i.style.setProperty('--w',100*x.right/x.total+'%');b.append(el('span',x.name),i,el('span',`${x.right} / ${x.total} 句`));return b}).concat(el('p',`一共 ${r.recall.reduce((a,x)=>a+x.times,0)} 次，次数少的时候只能参考。`,'soft small')):[el('p','同一篇隔一天以上，再用测试模式背一次，这里就能看到。','soft')]));
+  $('recent').replaceChildren(...r.recent.map(x=>{const t=el('tr');t.append(el('td',when(x.date,r.today)),el('td',`《${x.title}》${what(x.task)}，${x.mode==='test'?'测试':'辅助记忆'}`),el('td',`${x.right} / ${x.total} 句`));return t}))}
+async function load(){try{const r=await fetch('/api/report'+(demo?'/sample':''));if(!r.ok)throw 0;draw(await r.json())}catch(e){$('sum').textContent='没有取到报告，请刷新页面再试。'}}
+$('demo').onclick=()=>{demo=!demo;history.replaceState(null,'',demo?'#sample':location.pathname);load()};$('print').onclick=()=>print();load()</script></body></html>

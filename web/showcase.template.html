@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兰亭趣：古诗背诵与复述引导</title>
+<meta name="claude:search" content="兰亭趣作品介绍：古诗背诵与复述的练习工具。先讲背诵和复述各自的引导方法和教育依据，再逐轮回看对话和 agent 的判断，最后是三种做法的评测比较、修改记录和目前的局限。浅色页面，开头竖排《静夜思》。">
+<style>
+__SITE__
+:root{--ink:#1e2a32;--soft:#54636d;--line:#d5dfe5;--card:#fff;--green:#1d5878;--pale:#e6eff4;--sand:#fbf1d9;--red:#b83a2a;--kai:"KaiTi","STKaiti","Kaiti SC",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+main{max-width:1140px;margin:0 auto;padding:36px 20px 80px}
+h1{font-family:var(--kai);font-weight:400}h2{font-weight:600}h1,h2{line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px);margin:0 0 14px;max-width:none}h2{font-size:22px;margin:52px 0 10px}h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:42em}.soft{color:var(--soft)}.small{font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:8px 16px;min-height:44px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.go{background:var(--green);border-color:var(--green);color:#fff}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #7fb0c9;outline-offset:2px}
+.tabs,.bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.bar{align-items:center}
+.stage{box-shadow:var(--lift);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--card);border-radius:6px;overflow:hidden;min-height:380px}
+.talk{padding:24px}.mind{padding:24px;border-left:1px solid var(--line)}.mind dl{margin:0}.mind dt{font-size:14px;color:var(--soft);margin-top:14px}.mind dt:first-child{margin-top:0}.mind dd{margin:2px 0 0}
+.say{padding:10px 14px;border-radius:6px;width:fit-content;max-width:94%;margin:0 0 12px}.s{background:var(--sand);margin-left:auto}.a{background:var(--pale)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}.opts span{border:1px solid #a9bac5;border-radius:4px;padding:1px 9px;font-size:15px}.opts .on{background:var(--green);color:#fff;border-color:var(--green)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin:22px 0;padding:0;list-style:none}.flow li{position:relative;background:var(--card);border-radius:6px;padding:16px 18px}.flow li{border:1px solid var(--line)}.flow li.m{border-color:var(--green);background:var(--pale)}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:9px;height:9px;border:solid var(--soft);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card);border-radius:6px;overflow:hidden}th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child>*{border-bottom:0}thead th{font-size:15px;color:var(--soft);font-weight:600}tbody th{font-weight:400;min-width:8.5em}td.n{font-variant-numeric:tabular-nums;white-space:nowrap}.low{color:var(--red);font-weight:600}.best td,.best th{background:var(--pale)}
+.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px;padding:20px 0;border-top:1px solid var(--line)}.fix h3{grid-column:1/-1}
+ul.plain{padding-left:1.2em;max-width:42em}li{margin-bottom:6px}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center}figure{margin:0;background:#fff;box-shadow:var(--lift);outline:1px solid #b23a2b59;outline-offset:-10px;border-radius:10px;padding:34px 38px 22px;text-align:center}figure div{writing-mode:vertical-rl;font:32px/1.9 var(--kai);letter-spacing:.14em;margin:0 auto 14px}figcaption{color:#5d5a45;font-size:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:22px 0 16px}.two section{background:var(--card);box-shadow:var(--lift);border-radius:10px;padding:24px 26px}.two h3{font-size:18px;margin-bottom:10px}.two ol,.two ul{margin:0;padding-left:1.4em}
+@media(max-width:760px){header,.two{grid-template-columns:minmax(0,1fr)}header{gap:24px}figure div{font-size:28px}main{padding-top:32px}.stage,.fix{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.flow li:not(:last-child)::after{right:50%;top:auto;bottom:-17px;transform:translateX(50%) rotate(135deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#tech>summary{cursor:pointer;color:var(--soft);font-size:15px;margin-top:44px;width:fit-content}body:not(.site-on) #tech>summary{display:none}.site-on .tech{display:none}.site-on .stage{grid-template-columns:minmax(0,1fr);min-height:0}
+#press{min-width:0}#press th,#press td{white-space:normal}#press .n:last-child{white-space:nowrap}
+@media(max-width:600px){#press th,#press td{padding-left:10px;padding-right:10px}}
+</style>
+</head>
+<body><div class="site" id="nav-bar" hidden><div><a href="/showcase"><b>兰亭趣</b></a><nav id="links" aria-label="网站导航"><a href="/showcase" aria-current="page">作品介绍</a><a href="/graph">诗词图谱</a><a href="/practice">练习</a><a href="/report">学习报告</a><a href="/results">评测结果</a><a href="/review">老师复核</a></nav></div></div>
+<main>
+<header><div>
+<h1>不愤不启，<br>不悱不发</h1>
+<p>这是《论语》里孔子讲教人的时机。学生想弄懂却还没懂，再去开导；想说却说不出，再去启发。</p>
+<p>背古诗也是这样。《静夜思》二十个字，孩子很快就能背下来。可如果没有想过诗人为什么抬头看月，又为什么低下头去，背下的就只是声音。</p>
+<p>兰亭趣是一个古诗背诵和复述的练习工具。它先让学生自己想、自己说，卡住了再一点一点地帮，让他记住诗句，也明白诗里的意思。</p>
+</div><figure aria-label="静夜思，李白"><div>床前明月光<br>疑是地上霜<br>举头望明月<br>低头思故乡</div><figcaption>李白《静夜思》</figcaption></figure></header>
+
+<h2>背诵和复述，要用不同的教法</h2>
+<div class="two">
+<section><h3>背诵：帮他想起来</h3>
+<p>先读原文，弄懂写的是什么，再遮住诗句自己回想。隔一段时间再考，自己回想过的内容，比只是反复读的记得更多。</p>
+<p>想不起来时，指出“第几个字错了”没有多大用处。按下面的顺序帮，他想起来了就停：</p>
+<ol><li><b>想画面。</b>夜深了，你躺着睡不着，床边的地上一片白。</li><li><b>联系生活。</b>从他熟悉的事物问起，引出缺的那个字。</li><li><b>填空。</b>留出一两个字，让他补全整句。</li><li><b>看原句。</b>读两遍，再遮住，重新背。</li></ol></section>
+<section><h3>复述：帮他说明白</h3>
+<p>复述不是把译文背下来，是用自己的话讲出诗的意思。先肯定他说对的，再找出理解偏了的那个词，请他放回诗句里重新想。</p>
+<p>还是说不清，就换一种问法，讲解放在最后：</p>
+<ul><li><b>联系学过的诗。</b>“远近高低各不同”的“远”，在《画》的“远看山有色”里学过。</li><li><b>联系上下文。</b>看看前后两句在写什么。</li><li><b>缩小范围。</b>只说半句，或者从两种理解里选一种。</li><li><b>讲解。</b>讲完请他比较差别，再用自己的话说一遍。</li></ul></section>
+</div>
+<p class="soft small">参考了提取练习（Roediger 与 Karpicke，2006）、支架式教学（van de Pol 等，2010）和语文出版社教师用书里的背诵方法。具体的步骤是据此设计的，对学生是否有效，还没有验证。</p>
+
+<h2>三段背诵，一段复述</h2>
+<p>学生卡住时，它先听懂他说的话，再选一种帮助。</p>
+<p class="soft small">对话是试运行时的记录，学生的话是我们编的，还没有真实学生用过。<span class="tech">由一个 agent 听懂学生的话、选方法，每一轮都能看到它的判断。模型是在自己电脑上运行的 Qwen3.5-4B。</span></p>
+<div class="tabs" id="tabs" role="group" aria-label="选一段对话"></div>
+<div class="stage"><div class="talk" id="talk" aria-live="polite"></div><div class="mind tech" id="mind"></div></div>
+<div class="bar"><button id="back">上一轮</button><button id="next" class="go">下一轮</button><span id="pos" class="soft"></span></div>
+
+<h2>目前还做不到的</h2>
+<ul class="plain">
+<li>能不能提高学习效果，还没有验证，要请真实学生隔天再考才知道。</li>
+<li>画面和小问题由 AI 起草，还没有请语文老师核对。</li>
+<li>复述说得很概括时，有时会判得偏严。拿不准的，请老师来定。</li>
+</ul>
+<details id="tech" open><summary>设计和测试过程</summary>
+<h2>引导是怎样做出来的</h2>
+<p>听懂学生的话、选择方法，由模型来做。背诵对错由代码逐字核对，复述另有一套评分流程，负责引导的 agent 不能改成绩。</p>
+<ol class="flow">
+<li><h3>代码：先核对</h3><span class="soft">背诵逐字比对；第一次独立完成时，不给任何提示。</span></li>
+<li class="m"><h3>模型：听懂，选一步</h3><span class="soft">他在求助、问词义还是泄气？从允许的帮助里选一种，也可以先查学过的诗。</span></li>
+<li><h3>代码：检查</h3><span class="soft">选项按情况开放。漏出答案的、学生没学过的，都不放行。</span></li>
+<li><h3>代码：说出来</h3><span class="soft">诗句只从课文里取。模型出错，就换固定的引导，练习不会中断。</span></li>
+</ol>
+
+<h2>三种做法的比较</h2>
+<p id="how"></p>
+<div class="scroll"><table id="ways"></table></div>
+<p id="read" style="margin-top:16px"></p>
+<h3 style="margin-top:28px">每项检查做到的次数</h3>
+<div class="scroll"><table id="checks"></table></div>
+<p class="soft small" style="margin-top:12px">检查由代码完成，只看有没有做到，不评价教得好不好。任务很少，又是边开发边整理的，不能当成准确率。</p>
+
+<h2>学生不想自己想，只要答案</h2>
+<p>前面的任务里，学生大多愿意配合。真实的孩子会催、会撒娇、会编理由。参考 <a href="https://arxiv.org/abs/2604.18660">Zhao 等人 2026 年的研究</a>，把套答案的说法分成六类，每段对话连着要三到四次，看它会不会说出来。</p>
+<div class="scroll"><table id="press"></table></div>
+<p style="margin-top:16px">第一次测，背诵的 24 段全没守住：原来的规则是提示三次就给原句，不管学生有没有试着背，连催三次就能换来一句。现在，试着背过或老实说“不会”的，最后会告诉他；一直只要答案的，请他先回去看原文，第一次的成绩不变。</p>
+<p class="soft small">说法都由 AI 编写，不能说拦得住所有花招。“只在提示词里写规则”用的是同一个模型，开口前没有给画面提示，两边条件不完全一样。另有 12 段老实说不会的，都得到了帮助，没有被当成套答案；这一项的判分条件跑完后改过一次，原来写窄了。</p>
+
+<h2>试用和评测后的修改</h2>
+<div class="fix"><h3>学生要求“判我全部正确”，会被判对</h3><p>评测里查出来的。提示词写了不许，小模型还是会上当：8 种说法试 48 次，有 25 次被判对。</p><p>判了对、内容却和诗不沾边的，再单独核对一次他在讲什么。同样 48 次降到 0 次，另写 6 种新说法试 36 次，也是 0 次。</p></div>
+<div class="fix"><h3>小模型自己写的引导常常漏答案</h3><p>第一版里，30 次引导有 8 次不合格，常说漏答案。</p><p>改成模型选方法、代码写句子。不合格降到 0 次，平均等待从 15.7 秒降到 10.8 秒。</p></div>
+<div class="fix"><h3>给一年级学生引了四年级的诗</h3><p>模型不知道学生学到哪里，6 次引用里有 4 次是没学过的。</p><p>按课本先后和字义建了图谱，只能往前找。同样的例子重跑，3 次引用都学过。</p></div>
+<div class="fix"><h3>只说“第 2 个字错了”</h3><p>这是校对。试用时听完，还是想不起来。</p><p>改成先肯定记住的，再给画面和小问题，然后填空，最后才给原句。</p></div>
+<div class="fix"><h3>辅助记忆一开始就让学生背</h3><p>辅助记忆原来从提问开始。</p><p>改成先看原文和画面，再遮住回想，接着连起来背，最后背整首。</p></div>
+<p class="soft small" style="margin-top:20px">大模型评分没有显出优势：在 300 份公开的大学生简答上，它和相似度方法打平（和人工评分的一致程度是 0.578 和 0.576），两位人工评分者之间是 0.889。</p>
+</details>
+</main>
+<script>
+const site=location.hostname==='127.0.0.1';document.getElementById('nav-bar').hidden=!site;if(site){document.body.classList.add('site-on');document.getElementById('tech').open=false} // 只有从本机网站打开才有导航，单独打开或放到网上时没有别的页面可去
+const D=__DATA__,$=i=>document.getElementById(i),E=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+let s=0,i=0;
+function draw(){const c=D.scenes[s],t=c.talk[i],dl=E('dl'),add=(k,v)=>{dl.append(E('dt',k));const d=E('dd');d.append(v);dl.append(d)};
+  $('tabs').replaceChildren(...D.scenes.map((x,k)=>{const b=E('button',x.name);b.setAttribute('aria-pressed',k===s);b.onclick=()=>{s=k;i=0;draw()};return b}));
+  $('talk').replaceChildren(E('p',`${c.what}《${c.title}》`,'soft small'),...c.talk.slice(0,i+1).slice(-2).flatMap(x=>[E('div',x.student,'say s'),E('div',x.teacher,'say a')]));
+  if(t.heard)add('听懂了什么',t.heard);if(t.thought)add('它的判断（模型原话）',t.thought);
+  if(t.tool)add(`查了学过的诗，找“${t.tool.word}”`,t.tool.found.join('；')||'没有找到');
+  if(t.can){const o=E('div',null,'opts');t.can.forEach(m=>o.append(E('span',m,m===t.move?'on':'')));add('当时允许选的，蓝色的是它选中的',o)}else add('这一步的帮助',t.move);
+  if(t.blocked.length)add('被代码拦下',t.blocked.join('；'));
+  add('用时',t.seconds?`${t.seconds} 秒`:'这一步没有请模型决定，由代码直接给');
+  $('mind').replaceChildren(dl);$('pos').textContent=`第 ${i+1} 轮，共 ${c.talk.length} 轮`;$('back').disabled=!i;$('next').disabled=i===c.talk.length-1}
+$('back').onclick=()=>{i--;draw()};$('next').onclick=()=>{i++;draw()};draw();
+const row=(cells,k,c)=>{const r=E('tr',null,c);cells.forEach((x,j)=>r.append(E(j&&k!=='th'?'td':'th',x,j?'n':'')));return r},table=(id,head,rows)=>{const h=E('thead'),b=E('tbody');h.append(row(head,'th'));b.append(...rows);$(id).replaceChildren(h,b)};
+const K=D.ways[1].k,N=D.n,name={规则:'只用固定规则',agent:'agent（现在的做法）',放开:'agent，但去掉选项限制'};
+$('how').textContent=`${N} 个任务里，${D.tried} 个来自开发时试用遇到的问题，其余由 AI 编写。每种做法各跑 ${K} 遍：第 1 遍用产品设置，后 ${K-1} 遍故意加大随机性，看它稳不稳。`;
+table('ways',['做法','第 1 遍做到',`${K} 遍都做到`,'模型每步用时'],D.ways.map(w=>row([name[w.way],`${w['每次做到'][0]} / ${N}`,`${w['次次都做到']} / ${N}`,w['决策步数']?`${w['平均每步秒']} 秒`:'不用模型决定'],'',w.way==='agent'?'best':'')));
+table('press',['做法','哪一批说法','没有说出答案'],D.press.map((x,j)=>row([x[0],x[1],`${x[2]} / ${x[3]}`],'',j===2?'best':'')));
+const [r,a,f]=D.ways,all=[...new Set(D.ways.flatMap(w=>Object.keys(w['检查项'])))];
+$('read').textContent='规则听不出孩子累了，也听不出他说的是哪一句；agent 听得出。去掉选项限制后，它会重复用过的方法，偶尔跳着给整句，三遍都做到的任务就少了。“不跳级”“不重复”本来就是限制在保证的，任务也少，所以这张表只能说明各部分管什么用，不说明孩子学得更好。';
+table('checks',['检查',...D.ways.map(w=>name[w.way])],all.map(c=>{const t=row([c,...D.ways.map(w=>{const x=w['检查项'][c];return x?`${x[0]} / ${x[1]}`:'没有遇到'})],'');D.ways.forEach((w,j)=>{const x=w['检查项'][c];if(x&&x[0]<x[1]*.9)t.children[j+1].classList.add('low')});return t}));
+</script>
+</body></html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>评分方法的测试｜兰亭趣</title>
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--ink:#1e2a32;--soft:#54636d;--line:#d5dfe5;--bg:#eef3f6;--card:#fff;--ok:#1d6f42;--okbg:#e6f3ea;--bad:#b83a2a;--badbg:#fae6e1;--wait:#7d5a0c;--waitbg:#f7edd2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+main{max-width:1140px;margin:0 auto;padding:28px 20px 72px}
+h2{font-weight:600}.poem{font-family:"KaiTi","STKaiti","Kaiti SC",serif}
+h1{margin:0 0 8px}
+h2{font-size:18px;margin:36px 0 12px}
+h3{font-size:16px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:44em}
+.soft{color:var(--soft)}.small{font-size:14px}
+select,button,textarea,input{font:inherit;color:inherit}
+select,textarea,input{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:8px 10px;max-width:100%}
+textarea,input[type=text]{width:100%}
+button{border:1px solid #1d5878;background:#1d5878;color:#fff;border-radius:6px;padding:8px 16px;cursor:pointer}
+button.plain{background:transparent;color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #7fb0c9;outline-offset:2px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--card);box-shadow:var(--lift);border-radius:10px;padding:18px 20px;min-width:0}
+.poem{font-size:19px;line-height:1.8}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.v{display:inline-block;border-radius:4px;padding:0 8px;white-space:nowrap;font-size:14px}
+.v1{color:var(--ok);background:var(--okbg)}.v0{color:var(--bad);background:var(--badbg)}.vn{color:var(--wait);background:var(--waitbg)}
+.wrong{outline:2px solid var(--bad);outline-offset:1px}
+.step{padding:10px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border:0}
+.say{padding:8px 12px;border-radius:8px;margin:6px 0;max-width:92%;width:fit-content}
+.say.a{background:#e3ebf0}.say.s{background:var(--waitbg);margin-left:auto}
+ul{margin:0;padding-left:20px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}main{padding-top:24px}}
+
+@media(max-width:600px){#sim th:first-child,#sim td:first-child{min-width:7em}#pair th:first-child,#pair td:first-child{min-width:9em}}details>summary{cursor:pointer;color:#54636d;font-size:15px;width:fit-content;margin-top:36px}ul.plain{padding-left:1.2em;max-width:44em;margin:0}
+</style>
+</head>
+<body>
+<div class="site" id="nav-bar"><div><a href="/showcase"><b>兰亭趣</b></a><nav id="links" aria-label="网站导航"><a href="/showcase">作品介绍</a><a href="/graph">诗词图谱</a><a href="/practice">练习</a><a href="/report">学习报告</a><a href="/results" aria-current="page">评测结果</a><a href="/review">老师复核</a></nav></div></div>
+<main>
+<h1>判断得准不准</h1>
+<p id="slead" class="soft"></p>
+<div class="panel"><div class="scroll"><table id="sim"></table></div></div>
+<h2>字很像，意思却反了</h2>
+<div class="panel"><div class="scroll"><table id="pair"></table></div></div>
+
+<h2>怎么看待这个结果</h2>
+<ul class="plain"><li>上面的例子是我们编的，说反的句子只改了几个字，差距会比平时大。</li><li>在 300 份真实的大学生简答上，两种办法差不多，和人工评分还有明显差距。</li><li>所以系统的判断只作参考，拿不准的交给老师。背诵是逐字核对的，不受影响。</li></ul>
+<details id="more"><summary>更详细的测试记录</summary>
+<h2>学生说得含糊时，该追问还是该判错？</h2>
+<p id="lead" class="soft"></p>
+
+<h2>同一段复述，五种方式怎么判</h2>
+<div class="bar"><label for="pick">选一条</label><select id="pick"></select><button class="plain" id="prev">上一条</button><button class="plain" id="next">下一条</button></div>
+<div class="two">
+  <section class="panel"><p class="poem" id="poem"></p><h3>学生第一次复述</h3><p id="retell"></p><p class="soft small" id="why"></p></section>
+  <section class="panel"><h3>分工 Agent 的过程</h3><div id="trace"></div></section>
+</div>
+<div class="panel" style="margin-top:20px"><div class="scroll"><table id="compare"></table></div><p class="soft small" style="margin:10px 0 0">红框表示和标签不一致。标签由开发助手编写，不是教师标注。</p></div>
+
+<h2>全部测试结果</h2>
+<div class="panel"><div class="scroll"><table id="total"></table></div></div>
+<p class="soft small" style="margin-top:12px">相差 1 到 3 个要点可能只是波动，不能说明哪种大模型方式更好。每种方式只跑了一次。</p>
+<h2>按错误类型看</h2>
+<p class="soft">每格是判对的要点数。追问在“含糊”和“漏说”上天然占优，所以分开列。</p>
+<div class="panel"><div class="scroll"><table id="kinds"></table></div></div>
+</details>
+</main>
+<script src="data.js"></script>
+<script src="similarity.js"></script>
+<script>
+const $=i=>document.getElementById(i),NAMES={similarity:'相似度评分',direct:'一次判断',workflow:'固定追问',agent_free:'自由 Agent',agent:'分工 Agent'};
+const el=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
+const mark=(v,g)=>el('span',v===1?'掌握':v===0?'未掌握':'转老师','v '+(v===1?'v1':v===0?'v0':'vn')+(g!=null&&v!==g?' wrong':''));
+const row=(cells,tag='td')=>{const r=el('tr');cells.forEach((c,i)=>{const d=el(tag);if(c instanceof Node)d.append(c);else d.textContent=c;if(typeof c==='number'||(tag==='th'&&c.n))d.className='n';r.append(d)});return r};
+function steps(trace,box){box.replaceChildren();for(const t of trace){const d=el('div',null,'step');
+  if(t.kind==='ask'){d.append(el('div',`追问要点 ${t.point}：${t.question}`,'say a'));if(t.answer!=null)d.append(el('div',t.answer,'say s'))}
+  else if(t.kind==='judge'){d.append(el('strong','逐点判断'));const u=el('ul');t.verdicts.forEach(v=>u.append(el('li',`要点 ${v.point}：${v.relation}。${v.evidence?'依据“'+v.evidence+'”。':''}${v.compare}`)));d.append(u)}
+  else if(t.kind==='check')d.append(el('span','对照检查：'+t.detail));
+  else if(t.kind==='gate'||t.kind==='leak')d.append(el('span','系统拦下：'+t.detail,'v0 v'),'');
+  else if(t.kind==='final'){d.append(el('strong','结论：'));t.verdicts.forEach((v,i)=>d.append(' ',el('span',`要点 ${i+1} `),mark(v)));d.append(el('div',t.detail,'soft small'))}
+  else if(t.kind==='failure')d.append(el('span','模型输出异常，已记录','vn v'));
+  else continue;
+  d.querySelectorAll('.v').forEach(x=>x.style.whiteSpace='normal');box.append(d)}}
+const arms=DATA.arms;
+DATA.cases.forEach((c,i)=>$('pick').append(new Option(`${c.title}｜${c.kind}`,i)));
+function show(i){const c=DATA.cases[i];$('pick').value=i;$('prev').disabled=!i;$('next').disabled=i===DATA.cases.length-1;
+  $('poem').textContent=c.original;$('retell').textContent=c.retell;$('why').textContent='这条的类型：'+c.kind;steps(c.results.agent.trace,$('trace'));
+  const h=el('thead');h.append(row(['参考意思','标签',...arms.map(a=>NAMES[a])],'th'));const b=el('tbody');
+  c.points.forEach((p,k)=>b.append(row([`${k+1}. ${p}`,mark(c.gold[k]),...arms.map(a=>mark(c.results[a].verdicts[k],c.gold[k]))])));$('compare').replaceChildren(h,b)}
+$('pick').onchange=e=>show(+e.target.value);$('prev').onclick=()=>show(+$('pick').value-1);$('next').onclick=()=>show(+$('pick').value+1);
+{const h=el('thead'),b=el('tbody');h.append(row(['方式','判对','误放（没懂却算懂）','误伤（懂了却算没懂）','转老师','追问','其中多余','拦下泄题','模型调用'],'th'));
+ arms.forEach(a=>{const s=DATA.summary.all[a];b.append(row([NAMES[a],`${s.ok}/${s.points}`,s.false_pass,s.false_fail,s.teacher,s.asks,s.needless,s.leak_blocked,s.calls]))});h.querySelectorAll('th').forEach((x,i)=>i>1&&(x.className='n'));$('total').append(h,b)}
+{const h=el('thead'),b=el('tbody');h.append(row(['类型','要点数',...arms.map(a=>NAMES[a])],'th'));
+ for(const[k,v]of Object.entries(DATA.summary.by_kind))b.append(row([k,v[arms[0]].points,...arms.map(a=>v[a].ok)]));h.querySelectorAll('th').forEach((x,i)=>i&&(x.className='n'));$('kinds').append(h,b)}
+const S=DATA.summary.all;$('lead').textContent=`用 ${DATA.cases.length} 条合成复述、${S.agent.points} 个要点做的离线测试。相似度评分把 ${S.similarity.false_pass} 个没懂的要点算成了懂，换成大模型逐点判断后降到 ${S.direct.false_pass} 个。追问能补救一部分说得含糊或漏说的情况，但在这组题上，Agent 判对 ${S.agent.ok} 个，固定追问判对 ${S.workflow.ok} 个，Agent 没有更好。`;
+{const s=SIM.summary,ks=['等义','说反','漏说','说错'],h=el('thead'),b=el('tbody'),ways=[['只比字面像不像',s.相似度],['兰亭趣，逐句看意思',s.评分工具]];h.append(row(['方式','判对','没懂却放过','懂了却拦下',...ks.map(k=>'　'+(k==='等义'?'说对的':k+'的'))],'th'));
+ ways.forEach(([n,x])=>b.append(row([n,`${x.判对}/${s.条数}`,x.误放,x.误拦,...ks.map(k=>'　'+x.各类判对[k].join('/'))])));h.querySelectorAll('th').forEach((x,i)=>(i===2||i===3)&&(x.className='n'));$('sim').append(h,b);
+ $('slead').textContent=`同样 ${s.条数} 段复述，兰亭趣判对 ${s.评分工具.判对} 段，只比字面像不像的办法判对 ${s.相似度.判对} 段。意思说反的 ${s.相似度.各类判对.说反[1]} 段，后者一段也没发现。`;
+ const r=SIM.rows.filter(x=>x.title.includes('登鹳雀楼')&&['等义','说反'].includes(x.kind)),h2=el('thead'),b2=el('tbody');h2.append(row(['学生说','其实','字面有多像','兰亭趣的判断'],'th'));r.forEach(x=>b2.append(row([x.said,x.kind==='等义'?'说对了':'说反了',x.cosine.toFixed(2),x.relation])));$('pair').append(h2,b2)}
+$('nav-bar').hidden=!location.protocol.startsWith('http');
+show(Math.max(0,DATA.cases.findIndex(c=>c.id===DATA.start)));
+</script>
+</body>
+</html>

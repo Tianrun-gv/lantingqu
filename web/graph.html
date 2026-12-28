@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>诗词图谱｜兰亭趣</title>
+<link rel="stylesheet" href="site.css">
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{font:16px/1.7 "Microsoft YaHei",sans-serif;margin:0;color:#1e2a32}main{max-width:1140px;margin:0 auto;padding:28px 20px 60px}h1{margin:0 0 6px}p{margin:0 0 14px;max-width:46em}.soft{color:#54636d}
+.bar label{max-width:100%;min-width:0}.bar{display:flex;flex-wrap:wrap;gap:10px 22px;margin:20px 0}select{font:inherit;padding:7px 10px;border:1px solid #a9bac5;border-radius:4px;background:#fff;color:inherit;max-width:100%}
+section{background:#fff;box-shadow:var(--lift);border-radius:10px;padding:14px 18px 18px;margin:0 0 12px}h2{font-size:18px;margin:0 0 10px}h2 b{font:700 28px KaiTi,STKaiti,serif;margin-right:8px}
+ol{display:flex;flex-wrap:wrap;gap:10px 30px;list-style:none;margin:0;padding:0}li{position:relative;border:1px solid #d5dfe5;border-radius:4px;padding:6px 12px;min-width:150px}li:not(:last-child)::after{content:"→";position:absolute;right:-23px;top:50%;transform:translateY(-50%);color:#888}
+li i{font:19px KaiTi,STKaiti,serif;display:block}li i em{font-style:normal;font-weight:700;color:#a8401f}li small{color:#54636d;font-size:13px}li.no{opacity:.45;border-style:dashed}li.me{background:#1d5878;color:#fff;border-color:#1d5878}li.me small{color:#dce8f2}li.me i em{color:#ffc9a8}a{color:#1d5878}
+</style>
+<div class="site" id="nav-bar"><div><a href="/showcase"><b>兰亭趣</b></a><nav id="links" aria-label="网站导航"><a href="/showcase">作品介绍</a><a href="/graph" aria-current="page">诗词图谱</a><a href="/practice">练习</a><a href="/report">学习报告</a><a href="/results">评测结果</a><a href="/review">老师复核</a></nav></div></div>
+<main><h1>诗词图谱</h1>
+<p>这首诗里的字，以前在哪些诗里见过？深色的是正在练的这一篇，浅色虚线的是以后会学到的。</p>
+<p class="soft">册次和页码可能和你手上的课本不同。字的意思还没有请老师核对，请以课本为准。</p>
+<div class="bar"><label>正在练 <select id="p"></select></label><label>学到 <select id="t"></select></label></div><p id="n" role="status"></p><div id="out"></div></main>
+<script>const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+(async()=>{const [g,lib]=await Promise.all(['/api/graph','/api/library'].map(async u=>(await fetch(u)).json()));
+const use=new Set(g.senses.flatMap(s=>s.uses.map(u=>u[0]))),me=g.poems.map((p,i)=>({...p,i})).filter(p=>use.has(p.i)&&(!p.term||g.senses.some(s=>s.uses.some(u=>u[0]===p.i)&&s.uses.some(u=>{const q=g.poems[u[0]];return q.term&&(q.term<p.term||q.term===p.term&&q.page<p.page)})))).sort((a,b)=>(a.term||99)-(b.term||99)||a.page-b.page);
+me.forEach(p=>$('p').append(new Option(`${p.title}（${p.book||'课外'}）`,p.i)));$('p').value=(me.find(p=>p.title==='静夜思')||me[0]).i;
+$('t').append(new Option('和这一篇同一册',''));Object.entries(lib.terms).forEach(([v,t])=>$('t').append(new Option(t,v)));
+function draw(){const m=g.poems[$('p').value],t=+$('t').value||0,lim=!t||t===m.term?(m.term?[m.term,m.page]:null):[t,0],i=+$('p').value;
+const ok=p=>lim&&p.term&&(p.term<lim[0]||p.term===lim[0]&&p.page<lim[1]);
+const cards=g.senses.filter(s=>s.uses.some(u=>u[0]===i)&&s.uses.some(u=>u[0]!==i&&ok(g.poems[u[0]]))).map(s=>{const c=el('section'),h=el('h2'),o=el('ol');h.append(el('b',s.char),s.sense);
+s.uses.forEach(([k,line])=>{const p=g.poems[k],l=el('li',null,k===i?'me':ok(p)?'':'no'),q=el('i');[...line].forEach(x=>q.append(x===s.char?el('em',x):x));l.append(q,el('small',`${p.book?p.book+'第'+p.page+'页':'课外'}《${p.title}》${k===i?'':ok(p)||!p.term?'':'，以后会学到'}`));o.append(l)});c.append(h,o);return c});
+$('n').textContent=!lim?'这一篇不在课本目录里，请先选学到哪一册。':cards.length?`有 ${cards.length} 个字以前见过。`:'这一篇里还没有找到以前见过的字，换一篇看看。';$('out').replaceChildren(...cards)}
+$('p').onchange=$('t').onchange=draw;draw()})()</script></html>
